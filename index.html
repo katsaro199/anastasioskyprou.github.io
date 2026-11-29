@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anastasis Kyprou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300;400;600&family=Shippori+Mincho:wght@400;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: warm paper page, dark olive-brown text, moss accent with a terracotta highlight; calm single-column pages with tabs, a wireframe hologram on its own tab. */
+:root{
+  --ink:#dcd6c4;
+  --ink2:#e8e3d3;
+  --line:#bdb6a1;
+  --paper:#27261f;
+  --mute:#55513f;
+  --red:#50562a;
+  --warm:#b4492f;
+  --display:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+  --mono:'Martian Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font:300 13px/1.75 var(--mono);min-height:100%;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 20px;background:rgba(220,214,196,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{font:800 24px/1 var(--display);text-decoration:none;letter-spacing:.02em}
+.brand span{color:var(--warm)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+[role=tab]{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mute);white-space:nowrap;font-size:12px;transition:color .2s,border-color .2s}
+[role=tab]:hover{color:var(--paper)}
+[role=tab][aria-selected=true]{color:var(--paper);border-bottom-color:var(--red)}
+#mus{background:none;border:1px solid var(--line);padding:6px 12px;font-size:11px;color:var(--mute);white-space:nowrap;transition:border-color .2s,color .2s}
+#mus:hover{border-color:var(--red);color:var(--paper)}
+#mus[aria-pressed=true]{border-color:var(--red);color:var(--paper)}
+#mus[aria-pressed=true] i{display:inline-block;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 20px 90px}
+[role=tabpanel][hidden]{display:none}
+.eyebrow{color:var(--mute);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+.eyebrow b{color:var(--red);font-weight:400}
+
+.hero{display:block;max-width:820px}
+h1{font:800 clamp(44px,10vw,128px)/.92 var(--display);letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance}
+h1 .o{color:var(--warm)}
+.lead{font-size:15px;line-height:1.8;max-width:56ch;margin:0 0 28px}
+.lead em{font-style:normal;color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--paper);background:none;text-decoration:none;font-size:12px;letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.red{border-color:var(--red);background:var(--red);color:var(--ink)}
+.btn.red:hover{background:transparent;color:var(--paper)}
+
+.seal{position:relative;aspect-ratio:1;max-width:380px;width:100%;justify-self:center}
+.seal svg{width:100%;height:100%;display:block}
+.enso{stroke:var(--paper);fill:none;stroke-width:13;stroke-linecap:round;stroke-dasharray:760;stroke-dashoffset:0;animation:draw 2.4s cubic-bezier(.6,.1,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:760}to{stroke-dashoffset:0}}
+.vert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font:400 22px/1 var(--display);letter-spacing:.35em;white-space:nowrap}
+.hanko{position:absolute;right:6%;bottom:8%;width:64px;height:64px;background:var(--red);color:var(--ink);display:grid;place-items:center;font:800 26px/1 var(--display);transform:rotate(-5deg);border-radius:4px;box-shadow:0 0 0 2px var(--ink) inset}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.stat{border-top:1px solid var(--line);padding-top:12px}
+.stat b{display:block;font:800 34px/1.1 var(--display)}
+.stat span{color:var(--mute);font-size:11px}
+
+.term{border:1px solid var(--line);background:var(--ink2);padding:16px 18px;font-size:12.5px}
+.term p{margin:0}
+.term .p{color:var(--red)}
+.term .m{color:var(--mute)}
+.term .ln{animation:fin .4s both}
+.term .ln:nth-child(1){animation-delay:.3s}.term .ln:nth-child(2){animation-delay:.7s}.term .ln:nth-child(3){animation-delay:1.1s}.term .ln:nth-child(4){animation-delay:1.5s}
+@keyframes fin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.prompt{display:flex;gap:10px;align-items:center;margin-top:6px}
+.prompt span{color:var(--red);white-space:nowrap}
+.prompt input{flex:1;min-width:0;background:none;border:0;color:var(--paper);font:inherit;outline:0;caret-color:var(--red)}
+.term:focus-within{border-color:var(--red)}
+
+h2{font:800 clamp(34px,6vw,60px)/1 var(--display);margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chip{background:none;border:1px solid var(--line);padding:5px 12px;font-size:11px;color:var(--mute);transition:all .2s}
+.chip:hover{color:var(--paper);border-color:var(--paper)}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--paper);background:rgba(80,86,42,.14)}
+.chip.static{cursor:default}
+
+.entry{border-top:1px solid var(--line)}
+.entry[hidden]{display:none}
+.entry>button{width:100%;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:baseline;text-align:left;background:none;border:0;padding:20px 0}
+.entry .d{color:var(--mute);font-size:11px}
+.entry .t{font:800 clamp(20px,3vw,28px)/1.2 var(--display);transition:color .2s}
+.entry>button:hover .t{color:var(--red)}
+.entry .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;color:var(--mute)}
+.entry .tag.service{border-color:var(--red);color:var(--red)}
+.entry .body{padding:0 0 22px 168px;max-width:calc(60ch + 168px);color:var(--paper)}
+.entry .body[hidden]{display:none}
+.entry .body p{margin:0 0 8px}
+.entry .body small{color:var(--mute)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--ink2);padding:18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card[hidden]{display:none}
+.card h3{font:800 20px/1.2 var(--display);margin:0 0 4px}
+.card .lv{color:var(--mute);font-size:11px;margin:0 0 12px}
+.card p{margin:0}
+.pips{display:flex;gap:5px;margin:0 0 12px}
+.pips i{width:22px;height:5px;background:var(--line)}
+.pips i.on{background:var(--red)}
+.tcard{border:1px solid var(--line);background:var(--ink2);padding:18px;transition:border-color .2s,transform .2s}
+.tcard:hover{border-color:var(--warm);transform:translateY(-2px)}
+.tcard h3{font:800 20px/1.2 var(--display);margin:0 0 6px}
+.tcard p{margin:0}
+.card.next{border-style:dashed;background:none}
+.card.next h3{color:var(--red)}
+
+.holo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 85%,rgba(80,86,42,.12),transparent 60%),var(--ink2);overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(39,38,31,.03) 0 1px,transparent 1px 4px)}
+#holo{display:block;width:100%;height:420px;cursor:grab;touch-action:pan-y}
+#holo:active{cursor:grabbing}
+.stage .hint{position:absolute;left:12px;top:10px;font-size:10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.spec{margin:0 0 20px;padding:0;list-style:none}
+.spec li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.spec li span{color:var(--mute)}
+
+.mail{display:inline-block;font:800 clamp(22px,5.4vw,56px)/1.15 var(--display);text-decoration:none;border-bottom:3px solid var(--red);word-break:break-all;margin:6px 0 18px;transition:color .2s}
+.mail:hover{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:34px}
+.two h3{font:800 18px/1.2 var(--display);margin:0 0 10px}
+.two p{margin:0 0 10px}
+#copied{color:var(--red);margin-left:10px;font-size:12px}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px 20px;color:var(--mute);font-size:11px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media (max-width:860px){
+  .hero,.holo{grid-template-columns:minmax(0,1fr)}
+  .seal{max-width:280px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry>button{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .entry .d{grid-column:1/-1}
+  .entry .body{padding-left:0}
+  .top{gap:10px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#about" aria-label="Anastasis Kyprou, home">AK<span>.</span></a>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-about" aria-controls="about" aria-selected="true" data-tab="about">About</button>
+    <button role="tab" id="t-log" aria-controls="log" aria-selected="false" data-tab="log" tabindex="-1">Experience</button>
+    <button role="tab" id="t-skills" aria-controls="skills" aria-selected="false" data-tab="skills" tabindex="-1">Skills</button>
+    <button role="tab" id="t-hologram" aria-controls="hologram" aria-selected="false" data-tab="hologram" tabindex="-1">Project</button>
+    <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false" data-tab="contact" tabindex="-1">Contact</button>
+  </nav>
+</header>
+
+<main>
+<!-- ABOUT -->
+<section id="about" role="tabpanel" aria-labelledby="t-about">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Cyprus &middot; Aspiring video game graphic designer</p>
+      <h1>Anastasis<br><span class="o">Kyprou</span></h1>
+      <p class="lead">Self-taught artist with a strong eye for detail and the ability to reproduce what I see accurately. First-year Computer Engineering and Science student at the Cyprus University of Technology, with <em>14 months of service in Cyprus Special Forces</em>. Seeking my first role in video game graphic design.</p>
+      <div class="cta">
+        <a class="btn red" href="#log" data-go="log">See my experience</a>
+        <a class="btn" href="#contact" data-go="contact">Contact</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>14 mo</b><span>Cyprus Special Forces (LOK)</span></div>
+    <div class="stat"><b>3 yrs</b><span>school basketball team</span></div>
+    <div class="stat"><b>2</b><span>languages: Greek native, English good</span></div>
+    <div class="stat"><b>1</b><span>personal project in planning</span></div>
+  </div>
+
+  <h2 style="font-size:clamp(28px,4.5vw,42px);margin-top:48px">Character</h2>
+  <p class="lead">Disciplined, curious and hands-on. Military service taught me to stay composed under pressure and work as part of a team. Philosophy and art keep me asking questions and paying attention to detail. I like making things myself, whether it is a drawing, a carving or, soon, a hologram desk.</p>
+  <div class="grid">
+    <div class="tcard"><h3>Disciplined</h3><p>14 months in Cyprus Special Forces.</p></div>
+    <div class="tcard"><h3>Team player</h3><p>Special forces unit and three years of school basketball.</p></div>
+    <div class="tcard"><h3>Curious thinker</h3><p>Interested in philosophy and in how things work.</p></div>
+    <div class="tcard"><h3>Detail-oriented</h3><p>Self-taught artist who reproduces references accurately.</p></div>
+    <div class="tcard"><h3>Hands-on maker</h3><p>Drawing, woodcarving and handcrafts.</p></div>
+  </div>
+
+  <p class="lead" style="margin-top:8px"><em>Open to</em> junior and internship roles in video game graphic design.</p>
+</section>
+
+<!-- LOG -->
+<section id="log" role="tabpanel" aria-labelledby="t-log" hidden>
+  <p class="eyebrow">Experience</p>
+  <h2>Experience</h2>
+  <p class="sub">Service, study and work, newest first. Open an entry for more.</p>
+  <div class="chips" role="group" aria-label="Filter the log">
+    <button class="chip" data-f="all" aria-pressed="true">all</button>
+    <button class="chip" data-f="service" aria-pressed="false">military</button>
+    <button class="chip" data-f="study" aria-pressed="false">study</button>
+    <button class="chip" data-f="work" aria-pressed="false">work</button>
+    <button class="chip" data-f="life" aria-pressed="false">life</button>
+  </div>
+
+  <article class="entry" data-type="study">
+    <button aria-expanded="true"><span class="d">NOW &middot; YEAR 1</span><span class="t">BSc Computer Engineering and Science, CUT</span><span class="tag">study</span></button>
+    <div class="body"><p>Cyprus University of Technology. Building the technical foundation to create tools and visuals for games.</p><small>Programming in C and C++ at a basic level, growing through the degree.</small></div>
+  </article>
+  <article class="entry" data-type="service">
+    <button aria-expanded="false"><span class="d">JUL 2025 &rarr; SEP 2026</span><span class="t">RPG Gunner, Cyprus Special Forces (LOK)</span><span class="tag service">military</span></button>
+    <div class="body" hidden><p>Fourteen months as the RPG gunner in an elite unit, working in tight teams under pressure and strict discipline.</p><small>Built discipline, composure under pressure and reliability.</small></div>
+  </article>
+  <article class="entry" data-type="work">
+    <button aria-expanded="false"><span class="d">SUMMER 2024 &middot; 3 MONTHS</span><span class="t">Supermarket Employee</span><span class="tag">work</span></button>
+    <div class="body" hidden><p>A small local supermarket. First regular job: working at pace, dealing with customers and being dependable.</p></div>
+  </article>
+  <article class="entry" data-type="study">
+    <button aria-expanded="false"><span class="d">COMPLETED</span><span class="t">Technical School of Avgorou, Computer Science stream</span><span class="tag">study</span></button>
+    <div class="body" hidden><p>Completed the Computer Science stream before starting university.</p><small>Also holds a basic-level ECDL.</small></div>
+  </article>
+  <article class="entry" data-type="study">
+    <button aria-expanded="false"><span class="d">IGCSE</span><span class="t">English, Grade B</span><span class="tag">study</span></button>
+    <div class="body" hidden><p>Good working English for reading documentation and working in an international industry.</p></div>
+  </article>
+  <article class="entry" data-type="life">
+    <button aria-expanded="false"><span class="d">2019 &ndash; 2021</span><span class="t">Xylophagou Gymnasium basketball team</span><span class="tag">life</span></button>
+    <div class="body" hidden><p>Three seasons on the school team, developing teamwork and communication.</p></div>
+  </article>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" role="tabpanel" aria-labelledby="t-skills" hidden>
+  <p class="eyebrow">Skills</p>
+  <h2>Skills</h2>
+  <p class="sub">Filled bars show current level.</p>
+  <div class="chips" role="group" aria-label="Filter skills">
+    <button class="chip" data-s="all" aria-pressed="true">all</button>
+    <button class="chip" data-s="art" aria-pressed="false">art</button>
+    <button class="chip" data-s="code" aria-pressed="false">code</button>
+    <button class="chip" data-s="craft" aria-pressed="false">craft</button>
+    <button class="chip" data-s="lang" aria-pressed="false">languages</button>
+    <button class="chip" data-s="traits" aria-pressed="false">traits</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-c="art"><h3>Drawing by replication</h3><p class="lv">Great</p><div class="pips" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>Accurately reproduces reference images, including proportions, shading and detail. Self-taught.</p></div>
+    <div class="card" data-c="code"><h3>C and C++</h3><p class="lv">Basic, growing</p><div class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p>Learning at CUT, with the Computer Science stream from Technical School behind it.</p></div>
+    <div class="card" data-c="code"><h3>HTML</h3><p class="lv">Basic</p><div class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p>Able to structure and build simple web pages.</p></div>
+    <div class="card" data-c="code"><h3>ECDL</h3><p class="lv">Basic</p><div class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p>Certified in everyday computer skills.</p></div>
+    <div class="card" data-c="craft"><h3>Handcrafts</h3><p class="lv">Skilled</p><div class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p>Practical, hands-on skills for building physical objects.</p></div>
+    <div class="card" data-c="craft"><h3>Woodcarving</h3><p class="lv">Beginner</p><div class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p>Hands-on experience carving wood.</p></div>
+    <div class="card" data-c="lang"><h3>Greek</h3><p class="lv">Native</p><div class="pips" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>Mother tongue.</p></div>
+    <div class="card" data-c="lang"><h3>English</h3><p class="lv">Good (IGCSE Grade B)</p><div class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>Comfortable at work and in documentation.</p></div>
+    <div class="card" data-c="traits"><h3>Strengths</h3><p class="lv">Built in the military</p><div class="chips"><span class="chip static">discipline</span><span class="chip static">calm under pressure</span><span class="chip static">teamwork</span><span class="chip static">reliability</span><span class="chip static">curiosity</span></div><p>Interested in philosophy.</p></div>
+  </div>
+</section>
+
+<!-- HOLOGRAM -->
+<section id="hologram" role="tabpanel" aria-labelledby="t-hologram" hidden>
+  <p class="eyebrow">Project</p>
+  <h2>Hologram desk project</h2>
+  <p class="sub">An interactive hologram projected from a desk. You can use your hand to interact with the hologram and edit the model. Its main purpose is to edit models intended for 3D printing and to preview how they will look as a hologram before printing.</p>
+  <ul class="spec">
+        <li><span>Status</span><div>Research phase. I am currently studying holography.</div></li>
+      </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" role="tabpanel" aria-labelledby="t-contact" hidden>
+  <p class="eyebrow">Contact</p>
+  <h2>Get in touch</h2>
+  <p class="sub">Open to junior and internship roles in video game graphic design. Based in Cyprus.</p>
+  <a class="mail" href="mailto:tasoskyprou9@gmail.com">tasoskyprou9@gmail.com</a><br>
+  <button class="btn" id="copy">Copy email</button><span id="copied" role="status"></span>
+  <div class="two">
+    <div><h3>Languages</h3><p>Greek, native.<br>English, good (IGCSE Grade B).</p></div>
+    <div><h3>Off the clock</h3><div class="chips"><span class="chip static">philosophy</span><span class="chip static">drawing</span><span class="chip static">woodcarving</span><span class="chip static">basketball</span></div></div>
+  </div>
+</section>
+</main>
+
+<footer><span>Anastasis Kyprou &middot; Cyprus &middot; 2026</span><span>Aspiring video game graphic designer</span></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ids = ['about','log','skills','hologram','contact'];
+
+  /* ---------- tabs + hash routing ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function show(id){
+    if (ids.indexOf(id) < 0) id = 'about';
+    tabs.forEach(function(t){
+      var on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    ids.forEach(function(p){ document.getElementById(p).hidden = (p !== id); });
+    if (id === 'hologram') Holo.start(); else Holo.stop();
+    window.scrollTo(0,0);
+  }
+  function go(id){
+    if (location.hash === '#' + id) show(id); else location.hash = id;
+  }
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ go(t.dataset.tab); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i+1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i-1+tabs.length) % tabs.length];
+      if (n){ e.preventDefault(); n.focus(); go(n.dataset.tab); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.go); });
+  });
+
+  /* ---------- log: expand + filter ---------- */
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  entries.forEach(function(en){
+    var b = en.querySelector('button'), body = en.querySelector('.body');
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      body.hidden = open;
+    });
+  });
+  function pressGroup(btns, active){
+    btns.forEach(function(x){ x.setAttribute('aria-pressed', x === active ? 'true' : 'false'); });
+  }
+  var logChips = Array.prototype.slice.call(document.querySelectorAll('[data-f]'));
+  logChips.forEach(function(c){
+    c.addEventListener('click', function(){
+      pressGroup(logChips, c);
+      entries.forEach(function(en){ en.hidden = !(c.dataset.f === 'all' || en.dataset.type === c.dataset.f); });
+    });
+  });
+  var skChips = Array.prototype.slice.call(document.querySelectorAll('[data-s]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  skChips.forEach(function(c){
+    c.addEventListener('click', function(){
+      pressGroup(skChips, c);
+      cards.forEach(function(cd){
+        var k = cd.dataset.c;
+        cd.hidden = !(c.dataset.s === 'all' || k === c.dataset.s || k === 'all');
+      });
+    });
+  });
+
+  /* ---------- copy email ---------- */
+  document.getElementById('copy').addEventListener('click', function(){
+    var m = document.getElementById('copied');
+    try {
+      navigator.clipboard.writeText('tasoskyprou9@gmail.com').then(
+        function(){ m.textContent = 'copied'; },
+        function(){ m.textContent = 'copy blocked, select the address above'; }
+      );
+    } catch(e){ m.textContent = 'copy blocked, select the address above'; }
+  });
+
+  var Holo = {start:function(){}, stop:function(){}};
+
+  show(location.hash.slice(1) || 'about');
+})();
+</script>
+</body>
+</html>
